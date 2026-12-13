@@ -110,8 +110,8 @@ The application also includes AI-powered movie recommendations. A natural-langua
 </table>
 
 ## 🏗️ Architecture
-
 ```mermaid
+
 flowchart TD
     TMDB[TMDB API] --> PIPE[Data Ingestion & Sync Pipelines]
     PIPE --> DB[(Supabase PostgreSQL)]
@@ -245,6 +245,23 @@ Interactive API documentation is available through FastAPI Swagger UI at `/docs`
 <p align="center">
   <img src="docs/screenshots/swagger-api.png" alt="FastAPI Swagger Documentation" width="100%">
 </p>
+
+## 🔐 API Security
+
+The application uses API key authentication to protect
+AI recommendation and data synchronization endpoints.
+
+- API key validation through the `X-API-Key` header
+- FastAPI dependency injection
+- Constant-time API key comparison
+- Environment variables for sensitive configuration
+- HTTP 401 for missing or invalid API keys
+- HTTP 503 when the server API key is not configured
+
+Protected endpoints:
+
+- `/ai/*`
+- `/sync/*`
 
 ## 🧪 Testing
 
