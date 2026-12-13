@@ -95,7 +95,7 @@ def explain_recommendations(
     client = get_openai_client()
 
     response = client.responses.create(
-        model="gpt-5-mini",
+        model="gpt-6-luna",
         input=f"""
 You are a movie recommendation assistant.
 

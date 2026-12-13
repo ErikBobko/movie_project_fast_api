@@ -41,7 +41,7 @@ def parse_user_prompt(prompt: str) -> dict:
     client = get_openai_client()
 
     response = client.responses.create(
-        model="gpt-5-mini",
+        model="gpt-6-luna",
         input=f"""
 Convert the user's movie request into JSON.
 
