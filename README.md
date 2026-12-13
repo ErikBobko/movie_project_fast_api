@@ -201,6 +201,25 @@ Find me the best action movies after 2020 with Brad Pitt.
 4. OpenAI generates a short explanation for each recommendation.
 
 > **Note:** OpenAI is used to understand the user's request and generate explanations. Movie recommendations are selected from the application's own database.
+> 
+### Retrieval-Augmented Generation (RAG)
+
+The recommendation system follows a structured RAG approach.
+
+Instead of using embeddings and vector similarity search,
+the application retrieves relevant movies from PostgreSQL
+using structured database filters.
+
+The retrieved movie data is then provided to the AI model
+to generate context-aware recommendation explanations.
+
+This approach:
+
+- Reduces the risk of AI hallucinations
+- Grounds recommendations in existing database records
+- Provides control over filtering and ranking
+- Does not require a vector database or embeddings
+
 
 ## 🔎 Search
 
